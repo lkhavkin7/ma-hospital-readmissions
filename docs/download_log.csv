@@ -1,0 +1,4 @@
+name,file,url,downloaded_at_utc,size_bytes
+HRRP FY 2026,data\raw\hrrp_fy2026.csv,https://data.cms.gov/provider-data/sites/default/files/resources/a171bc36c488d3e0dc33ec63abb469a6_1770163617/FY_2026_Hospital_Readmissions_Reduction_Program_Hospital.csv,2026-12-07 21:23:03,2068464
+Hospital General Information,data\raw\hospital_general_info.csv,https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv,2026-12-07 21:23:04,1461350
+"Medicare Inpatient by Provider and Service, DY 2024",data\raw\inpatient_dy2024.csv,https://data.cms.gov/sites/default/files/2026-04/828defb5-c9e6-4442-8c1b-f27bc0799daf/MUP_INP_RY26_P03_V10_DY24_PrvSvc.CSV,2026-12-07 21:23:05,37976130
