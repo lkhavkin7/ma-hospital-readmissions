@@ -99,6 +99,10 @@ Consequences:
 2. **Average Medicare payment per stay** for each condition, used to turn estimated excess readmissions into a dollar figure (Priority Score).
 3. In the data model it becomes `Fact_InpatientPayments`, with `Dim_DRG` holding each code's description and its mapped condition.
 
+### Condition mapping (Phase 6)
+
+Done in `data/reference/drg_condition_map.csv` and `scripts/clean_payments.py`. Output: `data/processed/payments_clean.csv`, one row per hospital per DRG, with a `condition` column (blank for unmapped DRGs). Massachusetts totals, 2024: heart failure $127.4M, pneumonia $65.1M, hip/knee $58.8M, CABG $54.0M, AMI $48.6M, COPD $28.0M. See cleaning log entries 14 to 23.
+
 ### Open question
 
 Calendar 2024 spans two MS-DRG versions (CMS updates them every October 1). CMS's documentation does not say which version this file uses. Assumption: each stay keeps the DRG it was billed under. During mapping, every mapped code is checked against the codes present in the file.

@@ -41,3 +41,20 @@ The script stops if any of these fail:
 - Every scored row has at least one discharge
 - Discharges match between the two files wherever both have a count
 - ERRs match between the two files to within 0.0001
+
+## Payment file (Medicare Inpatient, 2024)
+
+Every step below runs in `scripts/clean_payments.py`.
+
+| # | Date | Issue found | Decision | Why | Rows affected |
+|---|---|---|---|---|---|
+| 14 | 2026-12-17 | Hospital IDs and DRG codes can start with 0 | Read as text, with checks that CCNs have 6 characters and DRGs have 3 | As numbers they lose the leading zero and joins drop rows | All 145,879 |
+| 15 | 2026-12-17 | The file only has average Medicare payment per stay | Total payment = average payment x discharges | Adding up averages without weighting by stays gives wrong totals | All |
+| 16 | 2026-12-17 | CMS removes any hospital and DRG row with 10 or fewer discharges | Cannot be recovered. Noted as a limitation | Totals undercount, most for small hospitals and rare DRGs. The smallest count in the file is 11 | Unknown |
+| 17 | 2026-12-17 | HRRP reports conditions, the payment file reports MS-DRGs | Built `data/reference/drg_condition_map.csv` with a reason for every DRG. Rule: include a DRG only if it mainly holds patients HRRP counts for that condition. Each DRG maps to one condition at most | HRRP defines conditions by diagnosis codes, which this file does not have. The dollars are an estimate, labeled "estimated Medicare payments in related DRGs" | 37 DRGs considered, 22 included |
+| 18 | 2026-12-17 | No way to measure how well the mapping fits | Compared each hospital's share of Medicare dollars per condition with CMS's DRG payment ratio from the supplemental file. Rule set before looking: the version closer to CMS wins. Excluded 189, 177 to 179, and 321 and 322 on that basis | MA medians, ours vs CMS: hip/knee 1.7% vs 1.7%, CABG 2.4% vs 2.2%, COPD 1.6% vs 1.3% (3.2% with 189), pneumonia 4.3% vs 5.4% (10.1% with 177 to 179), AMI 2.3% vs 1.1% (3.2% with stents), HF 7.1% vs 4.6% | 7 DRGs moved to exclude |
+| 19 | 2026-12-17 | DRGs 232 and 461 have no rows anywhere in the US | Kept in the mapping | Valid codes, most likely under 11 stays at every hospital. They add $0 | 0 |
+| 20 | 2026-12-17 | Some scored MA hospital and condition pairs have no payment rows | Shown as "not available", never $0 | Likely below the 11-stay cutoff in 2024, or a hospital closure | 10 of 240 MA pairs: AMI 220052; PN 220017; COPD 220036, 220175; CABG 220031; hip/knee 220052, 220066, 220070, 220083 |
+| 21 | 2026-12-17 | Signature Healthcare Brockton Hospital (220052) was likely closed by a fire until August 13, 2024 | Kept, flagged. Its dollars are not ranked against other hospitals without a warning | 2024 totals cover only part of the year. Closure dates are from news sources | All its rows |
+| 22 | 2026-12-17 | Carney Hospital (220017) closed August 31, 2024 | Kept, flagged like Brockton | 2024 totals cover about 8 months. Source: mass.gov | All its rows |
+| 23 | 2026-12-17 | AdCare Hospital (220062) is in the payment file but was dropped from HRRP (entry 10) | Left out of the analysis | No HRRP results to compare against | Its rows |

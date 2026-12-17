@@ -1,0 +1,38 @@
+drg,condition,decision,reason
+280,AMI,include,"Heart attack patients discharged alive, the group HRRP measures."
+281,AMI,include,"Heart attack patients discharged alive, the group HRRP measures."
+282,AMI,include,"Heart attack patients discharged alive, the group HRRP measures."
+283,AMI,exclude,Patients who died in the hospital cannot be readmitted.
+284,AMI,exclude,Patients who died in the hospital cannot be readmitted.
+285,AMI,exclude,Patients who died in the hospital cannot be readmitted.
+321,AMI,exclude,"Stent procedures, many without a heart attack. Adding them moved our heart attack share further from CMS's DRG payment ratio. Undercounts heart attack patients treated with a stent."
+322,AMI,exclude,"Stent procedures, many without a heart attack. Adding them moved our heart attack share further from CMS's DRG payment ratio. Undercounts heart attack patients treated with a stent."
+291,HF,include,"Heart failure stays, a direct match to the HRRP condition."
+292,HF,include,"Heart failure stays, a direct match to the HRRP condition."
+293,HF,include,"Heart failure stays, a direct match to the HRRP condition."
+193,PN,include,"Simple pneumonia stays, a direct match to the HRRP condition."
+194,PN,include,"Simple pneumonia stays, a direct match to the HRRP condition."
+195,PN,include,"Simple pneumonia stays, a direct match to the HRRP condition."
+177,PN,exclude,"Respiratory infections, including COVID and other lung infections. Our pneumonia share was almost double CMS's DRG payment ratio with these DRGs, so they were left out. Undercounts pneumonia dollars, such as aspiration pneumonia."
+178,PN,exclude,"Respiratory infections, including COVID and other lung infections. Our pneumonia share was almost double CMS's DRG payment ratio with these DRGs, so they were left out. Undercounts pneumonia dollars, such as aspiration pneumonia."
+179,PN,exclude,"Respiratory infections, including COVID and other lung infections. Our pneumonia share was almost double CMS's DRG payment ratio with these DRGs, so they were left out. Undercounts pneumonia dollars, such as aspiration pneumonia."
+871,PN,exclude,"Covers sepsis from any source, and the file cannot separate the pneumonia cases. Undercounts pneumonia dollars, because HRRP includes some sepsis patients with pneumonia."
+872,PN,exclude,"Covers sepsis from any source, and the file cannot separate the pneumonia cases. Undercounts pneumonia dollars, because HRRP includes some sepsis patients with pneumonia."
+190,COPD,include,"COPD stays, a direct match to the HRRP condition."
+191,COPD,include,"COPD stays, a direct match to the HRRP condition."
+192,COPD,include,"COPD stays, a direct match to the HRRP condition."
+189,COPD,exclude,"Respiratory failure from many causes, and the file cannot separate the COPD cases. Undercounts COPD dollars."
+202,COPD,exclude,Bronchitis and asthma are different conditions from COPD.
+203,COPD,exclude,Bronchitis and asthma are different conditions from COPD.
+231,CABG,include,"Coronary bypass surgery, a direct match to the HRRP condition."
+232,CABG,include,"Coronary bypass surgery, a direct match to the HRRP condition."
+233,CABG,include,"Coronary bypass surgery, a direct match to the HRRP condition."
+234,CABG,include,"Coronary bypass surgery, a direct match to the HRRP condition."
+235,CABG,include,"Coronary bypass surgery, a direct match to the HRRP condition."
+236,CABG,include,"Coronary bypass surgery, a direct match to the HRRP condition."
+469,HIP_KNEE,include,"Hip and knee replacements. Also holds a few other procedures, such as ankle replacement."
+470,HIP_KNEE,include,"Hip and knee replacements. Also holds a few other procedures, such as ankle replacement."
+461,HIP_KNEE,include,Two or more major leg joints replaced in one stay. No Massachusetts rows in the 2024 file.
+462,HIP_KNEE,include,Two or more major leg joints replaced in one stay. No Massachusetts rows in the 2024 file.
+521,HIP_KNEE,exclude,Hip replacement after a hip fracture. HRRP covers planned replacements only.
+522,HIP_KNEE,exclude,Hip replacement after a hip fracture. HRRP covers planned replacements only.
