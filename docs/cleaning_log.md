@@ -1,8 +1,10 @@
 # Cleaning log
 
-One row per issue: what was found, what was decided, and why. Raw files are never edited. Every step below runs in `scripts/clean_hrrp.py`.
+One row per issue: what was found, what was decided, and why. Raw files are never edited. Each section names the script it runs in.
 
 ## HRRP (public file + CMS supplemental file)
+
+Every step below runs in `scripts/clean_hrrp.py`.
 
 | # | Date | Issue found | Decision | Why | Rows affected |
 |---|---|---|---|---|---|
@@ -54,7 +56,38 @@ Every step below runs in `scripts/clean_payments.py`.
 | 17 | 2026-12-17 | HRRP reports conditions, the payment file reports MS-DRGs | Built `data/reference/drg_condition_map.csv` with a reason for every DRG. Rule: include a DRG only if it mainly holds patients HRRP counts for that condition. Each DRG maps to one condition at most | HRRP defines conditions by diagnosis codes, which this file does not have. The dollars are an estimate, labeled "estimated Medicare payments in related DRGs" | 37 DRGs considered, 22 included |
 | 18 | 2026-12-17 | No way to measure how well the mapping fits | Compared each hospital's share of Medicare dollars per condition with CMS's DRG payment ratio from the supplemental file. Rule set before looking: the version closer to CMS wins. Excluded 189, 177 to 179, and 321 and 322 on that basis | MA medians, ours vs CMS: hip/knee 1.7% vs 1.7%, CABG 2.4% vs 2.2%, COPD 1.6% vs 1.3% (3.2% with 189), pneumonia 4.3% vs 5.4% (10.1% with 177 to 179), AMI 2.3% vs 1.1% (3.2% with stents), HF 7.1% vs 4.6% | 7 DRGs moved to exclude |
 | 19 | 2026-12-17 | DRGs 232 and 461 have no rows anywhere in the US | Kept in the mapping | Valid codes, most likely under 11 stays at every hospital. They add $0 | 0 |
-| 20 | 2026-12-17 | Some scored MA hospital and condition pairs have no payment rows | Shown as "not available", never $0 | Likely below the 11-stay cutoff in 2024, or a hospital closure | 10 of 240 MA pairs: AMI 220052; PN 220017; COPD 220036, 220175; CABG 220031; hip/knee 220052, 220066, 220070, 220083 |
+| 20 | 2026-12-17 | Some scored MA hospital and condition pairs have no payment rows | Shown as "not available", never $0 | Likely below the 11-stay cutoff in 2024, or a hospital closure | 9 of 240 MA pairs: AMI 220052; PN 220017; COPD 220036, 220175; CABG 220031; hip/knee 220052, 220066, 220070, 220083 |
 | 21 | 2026-12-17 | Signature Healthcare Brockton Hospital (220052) was likely closed by a fire until August 13, 2024 | Kept, flagged. Its dollars are not ranked against other hospitals without a warning | 2024 totals cover only part of the year. Closure dates are from news sources | All its rows |
 | 22 | 2026-12-17 | Carney Hospital (220017) closed August 31, 2024 | Kept, flagged like Brockton | 2024 totals cover about 8 months. Source: mass.gov | All its rows |
 | 23 | 2026-12-17 | AdCare Hospital (220062) is in the payment file but was dropped from HRRP (entry 10) | Left out of the analysis | No HRRP results to compare against | Its rows |
+
+## Join (fact table and hospital dimension)
+
+Every step below runs in `scripts/build_fact.py`.
+
+| # | Date | Issue found | Decision | Why | Rows affected |
+|---|---|---|---|---|---|
+| 24 | 2026-12-19 | Payments are one row per hospital per DRG, HRRP is one row per hospital per condition | Added up payments and stays to hospital x condition before joining | Joining at DRG level would repeat each HRRP row once per DRG and count ERRs more than once | 10,382 hospital and condition pairs. Total dollars unchanged (checked) |
+| 25 | 2026-12-19 | Both files have a column called discharges, but they measure different things | Renamed to `eligible_discharges` (HRRP, July 2021 to June 2024, patients HRRP counts) and `inpatient_stays_2024` (payment file, all stays in the mapped DRGs) | Different period and different patients. They must never be divided by each other | All |
+| 26 | 2026-12-19 | Not every HRRP row has payment rows | Left join from HRRP. Added `payment_status` (available / not available). Missing dollars stay blank, never $0 | HRRP decides which rows exist. Gaps are mostly the payment file's 10-or-fewer-stays deletion, or a closure | MA: 231 of 240 scored pairs have payments (the 9 gaps in entry 20). US: 85.0% of scored rows |
+| 27 | 2026-12-19 | 10 MA hospitals have 2024 AMI payments but are "too few cases" in HRRP | Kept as they are. Not scored, so not compared on ERR | Most likely small hospitals that transfer heart attack patients out. Transferred patients are billed as AMI but do not count for the sending hospital in HRRP | 10 MA rows |
+| 28 | 2026-12-19 | Some payment pairs have no HRRP row | Left out of the fact table | Hospitals outside HRRP (mostly Maryland). No score to attach the dollars to | 221 pairs in the US, 0 in MA |
+| 29 | 2026-12-19 | Need to confirm the penalty flag means what CMS says | Rebuilt it from CMS's rule (25+ eligible discharges and ERR above the peer group median) and compared on every row. The dashboard uses CMS's `penalty_flag` | Matches on 17,619 of 17,622 rows. The 3 misses (FL, NY, VA) are all within 0.00005 of the median: the public ERR is rounded to 4 decimals, CMS used the full value. No row that CMS penalized was missed | 3 rows, 0 in MA |
+| 30 | 2026-12-19 | 34 hospitals in the fact table are not in Hospital General Information | Kept in `dim_hospital` with name and state from HRRP, other details blank, `in_hgi = False` | CMS scored these hospitals in FY 2026 and used those scores for penalties, so they belong in the results. Being missing from the current Hospital General Information list (most likely closed or merged since) does not change that, so they are flagged instead of dropped | 34 hospitals (204 fact rows), 0 in MA |
+| 31 | 2026-12-19 | Hospital name and state were in both the fact table and the hospital table | Kept only in `dim_hospital`. The fact table links to it through `ccn` | Star schema: descriptions are stored once, in the dimension | All |
+
+## Result (join)
+
+- `data/processed/fact_readmissions.csv`: 17,622 rows x 18 columns, one per hospital per condition
+- `data/processed/dim_hospital.csv`: 2,937 rows x 9 columns, one per hospital
+
+## Checks in the script (join)
+
+The script stops if any of these fail:
+
+- Totaling payments does not change total dollars
+- Every hospital has one state in the payment file
+- The join keeps all 17,622 HRRP rows, with no duplicate hospital and condition pairs
+- The MA gaps are exactly the 9 pairs in entry 20
+- Exactly 3 penalty mismatches, all explained by rounding, none in MA
+- Every fact hospital is in `dim_hospital` (referential integrity), 34 of them from HRRP only, none in MA
