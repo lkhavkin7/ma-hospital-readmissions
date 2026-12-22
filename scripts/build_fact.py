@@ -36,8 +36,8 @@ HGI_RENAME = {
     "Hospital Ownership": "ownership",
 }
 
-FACT_OUT = Path("data/processed/fact_readmissions.csv")
-DIM_OUT = Path("data/processed/dim_hospital.csv")
+FACT_OUT = Path("data/processed/fact_readmissions_and_payments.csv")
+DIM_OUT = Path("data/processed/dim_hospital_info.csv")
 
 
 def aggregate_payments():

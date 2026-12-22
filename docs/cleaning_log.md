@@ -78,8 +78,8 @@ Every step below runs in `scripts/build_fact.py`.
 
 ## Result (join)
 
-- `data/processed/fact_readmissions.csv`: 17,622 rows x 18 columns, one per hospital per condition
-- `data/processed/dim_hospital.csv`: 2,937 rows x 9 columns, one per hospital
+- `data/processed/fact_readmissions_and_payments.csv`: 17,622 rows x 18 columns, one per hospital per condition
+- `data/processed/dim_hospital_info.csv`: 2,937 rows x 9 columns, one per hospital
 
 ## Checks in the script (join)
 
