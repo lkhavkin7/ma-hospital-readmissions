@@ -2,6 +2,8 @@
 
 Which conditions push Massachusetts hospitals into Medicare readmission penalties, and how much Medicare inpatient money is tied to them?
 
+> For hospital and Medicare terms (readmissions, ERR, how HRRP penalties work, discharge planning), see [docs/hrrp_background.md](docs/hrrp_background.md).
+
 ## Data
 
 | Dataset | Documentation |
