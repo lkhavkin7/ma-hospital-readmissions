@@ -39,6 +39,13 @@ HGI_RENAME = {
 FACT_OUT = Path("data/processed/fact_readmissions_and_payments.csv")
 DIM_OUT = Path("data/processed/dim_hospital_info.csv")
 
+# ccn: (note shown on the dashboard, leave out of per-hospital dollar rankings?)
+HOSPITAL_NOTES = {
+    "220052": ("Likely closed by a fire until Aug 13, 2024. 2024 dollars cover part of the year.", True),
+    "220017": ("Closed Aug 31, 2024. 2024 dollars cover about 8 months.", True),
+    "220074": ("Likely reports several campuses under one ID, so totals look large for one hospital.", False),
+}
+
 
 def aggregate_payments():
     # 1. Load as text first so CCNs keep their leading zeros, then convert the numbers
@@ -154,6 +161,18 @@ def build_dim_hospital(fact, dim):
 
     return dim
 
+def add_hospital_notes(dim):
+    # 1. Look up each hospital. Not in the list = no note, not excluded.
+    dim["data_note"] = dim["ccn"].map(lambda c: HOSPITAL_NOTES.get(c, ("", False))[0])
+    dim["exclude_from_dollar_rank"] = dim["ccn"].map(lambda c: HOSPITAL_NOTES.get(c, ("", False))[1])
+
+    # 2. Checks
+    assert set(HOSPITAL_NOTES) <= set(dim["ccn"]), "a noted hospital is not in the table"
+    assert (dim["data_note"] != "").sum() == 3, "expected 3 hospitals with a note"
+    assert dim["exclude_from_dollar_rank"].sum() == 2, "expected 2 excluded hospitals"
+
+    return dim
+
 
 if __name__ == "__main__":
     pay = aggregate_payments()
@@ -179,6 +198,8 @@ if __name__ == "__main__":
     dim = check_dim_hospital(fact)
 
     dim = build_dim_hospital(fact, dim)
+
+    dim = add_hospital_notes(dim)
 
     # Name and state live in dim_hospital only; Power BI connects them through ccn
     fact_out = fact.drop(columns=["facility_name", "state"])
