@@ -58,4 +58,4 @@ Every cleaning decision is recorded in [docs/cleaning_log.md](docs/cleaning_log.
 
 ## Status
 
-Exploratory analysis is complete through the sensitivity check. Next: limitations, then the Power BI dashboard.
+Exploratory analysis and the Power BI data model are complete. Next: DAX measures and the dashboard pages.

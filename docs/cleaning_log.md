@@ -75,11 +75,22 @@ Every step below runs in `scripts/build_fact.py`.
 | 29 | 2026-12-19 | Need to confirm the penalty flag means what CMS says | Rebuilt it from CMS's rule (25+ eligible discharges and ERR above the peer group median) and compared on every row. The dashboard uses CMS's `penalty_flag` | Matches on 17,619 of 17,622 rows. The 3 misses (FL, NY, VA) are all within 0.00005 of the median: the public ERR is rounded to 4 decimals, CMS used the full value. No row that CMS penalized was missed | 3 rows, 0 in MA |
 | 30 | 2026-12-19 | 34 hospitals in the fact table are not in Hospital General Information | Kept in `dim_hospital` with name and state from HRRP, other details blank, `in_hgi = False` | CMS scored these hospitals in FY 2026 and used those scores for penalties, so they belong in the results. Being missing from the current Hospital General Information list (most likely closed or merged since) does not change that, so they are flagged instead of dropped | 34 hospitals (204 fact rows), 0 in MA |
 | 31 | 2026-12-19 | Hospital name and state were in both the fact table and the hospital table | Kept only in `dim_hospital`. The fact table links to it through `ccn` | Star schema: descriptions are stored once, in the dimension | All |
+| 32 | 2026-12-26 | Some hospitals' 2024 dollars are misleading next to other hospitals | Added `data_note` and `exclude_from_dollar_rank` to the hospital table. Brockton (220052) and Carney (220017) are left out of per-hospital dollar rankings. Southcoast (220074) gets a note but stays in | Brockton and Carney dollars cover only part of 2024. Southcoast's dollars are real, but likely cover several campuses under one ID | 3 hospitals noted, 2 excluded |
+## Power BI model
+
+These steps run in Power Query inside `dashboard/ma_hospital_readmissions.pbix`.
+
+| # | Date | Issue found | Decision | Why | Rows affected |
+|---|---|---|---|---|---|
+| 33 | 2026-12-26 | Power BI guesses column types and reads hospital IDs as numbers | Removed the automatic type step and set every type by hand. IDs and ZIP codes are text | As numbers they lose the leading zero | All |
+| 34 | 2026-12-26 | The fact table only has condition codes | Built `dim_condition` from the fact table, with a readable name for each code. An unknown code would show as `UNKNOWN` | Readers need names, and filters should come from a dimension | 6 conditions |
+
+Check: Massachusetts payments ($381.9M) and penalized pairs (151) match pandas for all 6 conditions.
 
 ## Result (join)
 
 - `data/processed/fact_readmissions_and_payments.csv`: 17,622 rows x 18 columns, one per hospital per condition
-- `data/processed/dim_hospital_info.csv`: 2,937 rows x 9 columns, one per hospital
+- `data/processed/dim_hospital_info.csv`: 2,937 rows x 11 columns, one per hospital
 
 ## Checks in the script (join)
 
