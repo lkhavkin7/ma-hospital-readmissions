@@ -84,8 +84,13 @@ These steps run in Power Query inside `dashboard/ma_hospital_readmissions.pbix`.
 |---|---|---|---|---|---|
 | 33 | 2026-12-26 | Power BI guesses column types and reads hospital IDs as numbers | Removed the automatic type step and set every type by hand. IDs and ZIP codes are text | As numbers they lose the leading zero | All |
 | 34 | 2026-12-26 | The fact table only has condition codes | Built `dim_condition` from the fact table, with a readable name for each code. An unknown code would show as `UNKNOWN` | Readers need names, and filters should come from a dimension | 6 conditions |
+| 35 | 2026-12-27 | Dollar totals could cover all pairs or only scored pairs | Dollar measures use scored pairs only | They cover the same rows as penalty share and excess readmissions | Leaves out $4.4M in MA heart attack payments at hospitals CMS did not score |
+| 36 | 2026-12-27 | Some penalized pairs have no payment data | Left blank, never $0. Exposure is labeled as slightly understated | CMS does not publish the number, and $0 would be false | 3 of 151 MA penalized pairs: Carney (PN), Boston Medical Center-Brighton (COPD), MelroseWakefield (HIP_KNEE) |
+| 37 | 2026-12-27 | The dashboard needs a benchmark for ERR | Used the national median, MA included. The notebook's tests compare MA with the rest of the US | Easier for a quality director to read. MA is about 2% of scored pairs, so the two benchmarks are close | All conditions. The gap changes by 0.0025 or less |
 
 Check: Massachusetts payments ($381.9M) and penalized pairs (151) match pandas for all 6 conditions.
+
+Check: all DAX measures (penalty share, excess readmissions, payments, exposure, median ERR and gap) match pandas for all 6 conditions.
 
 ## Result (join)
 

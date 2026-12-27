@@ -42,6 +42,8 @@ This document explains the healthcare terms and rules behind this project, for r
 | **Predicted readmission rate** | The rate CMS's model gives this hospital for the same patients, including the hospital's own effect. |
 | **Excess readmission ratio (ERR)** | Predicted rate / expected rate. Above 1 means more readmissions than expected; below 1 means fewer. Because every hospital is compared with the average hospital, ERRs across the country center near 1 by design. |
 | **Shrinkage** | CMS's model pulls the results of small hospitals toward the average, because their data is thin. Small hospitals therefore tend to have ERRs closer to 1. |
+| **Hospital-condition pair** | One hospital's result for one condition, for example Cape Cod Hospital and pneumonia. Each hospital has up to six. This is one row in the project's fact table. |
+| **Scored pair** | A pair with 25 or more eligible discharges, so its ERR counts toward the penalty decision. Scored does not mean penalized: a scored pair is penalized only if its ERR is also above its peer group's median. Pairs with 0 to 24 discharges are "not scored" and are left out of every measure in this project, even where CMS publishes an ERR for them. In Massachusetts, 240 of 318 pairs are scored and 151 of those are penalized. In the data, scored means `data_status` is "complete" or "counts hidden". |
 | **Counts hidden** | For privacy, CMS does not publish readmission counts between 1 and 10. The hospital is still scored and can still be penalized; only the count is withheld from the public file. |
 | **25-discharge minimum** | A condition counts toward the penalty only if the hospital has 25 or more eligible discharges for it. |
 

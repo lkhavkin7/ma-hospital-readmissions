@@ -11,7 +11,7 @@
 From the exploratory analysis in [notebooks/eda.ipynb](notebooks/eda.ipynb):
 
 - **MA hospitals have more readmissions than expected on three conditions.** Compared with the rest of the US, MA's median excess readmission ratio is higher for heart failure (+0.047), COPD (+0.051) and pneumonia (+0.037). All three pass a permutation test with a Bonferroni-corrected cutoff (p = 0.0001, 0.0001 and 0.001).
-- **MA hospitals are penalized more often.** 63% of scored MA hospital-condition pairs are penalized, against about 50% in the rest of the US (p = 0.002, testing whole hospitals because each hospital contributes up to six rows).
+- **MA hospitals are penalized more often.** 63% of scored MA hospital-condition pairs (25 or more eligible discharges) are penalized, against about 50% in the rest of the US (p = 0.002, testing whole hospitals because each hospital contributes up to six rows).
 - **Pneumonia has the most excess readmissions.** About 249 more patients came back than CMS expected from July 2021 to June 2024 (about 83 a year), ahead of heart failure (150).
 - **Heart failure has the most Medicare spending at penalized conditions** in 2024 ($75.5M vs $41.9M for pneumonia). Counting DRGs 177 to 179 (respiratory infections) raises pneumonia to $105.8M and puts it first on both measures.
 - **Recommendation: pneumonia**, with heart failure as the runner-up. Pneumonia is first on excess readmissions under every DRG mapping tested.
@@ -58,4 +58,4 @@ Every cleaning decision is recorded in [docs/cleaning_log.md](docs/cleaning_log.
 
 ## Status
 
-Exploratory analysis and the Power BI data model are complete. Next: DAX measures and the dashboard pages.
+Exploratory analysis, the Power BI data model and the DAX measures are complete. Next: the dashboard pages.
