@@ -91,6 +91,9 @@ These steps run in Power Query inside `dashboard/ma_hospital_readmissions.pbix`.
 | 39 | 2026-12-28 | CMS marks unscored pairs as N, the same as pairs that were scored and not penalized | Added a penalty status with 3 labels: Penalized, Not penalized, Not scored | N alone would make an unscored condition look like a pass | 78 of 318 MA pairs |
 | 40 | 2026-12-28 | The dashboard needs one rule for the recommended focus condition | Picks the penalized condition with the most excess readmissions. Shows "No focus condition" when nothing is penalized | Same measure as the main finding. The 5 hospitals with no penalties are better than expected on every scored condition | 52 MA hospitals, 5 with no focus condition |
 | 41 | 2026-12-28 | Some focus conditions rest on less than 1 excess readmission in 3 years | Kept the pick, and the text calls it a weak signal | Showing it like a large problem would mislead | 4 MA hospitals |
+| 42 | 2026-12-29 | ERR gap and excess readmissions rank the conditions differently | Excess readmissions is the main overview chart. The ERR gap is the second chart | Excess counts patients. The gap alone would put bypass surgery first, on only 13 hospitals | 6 conditions |
+| 43 | 2026-12-29 | MA and national ERR look the same as bars that start at 0 | Charted the gap between them instead | The differences are 0.05 or less | 6 conditions |
+| 44 | 2026-12-29 | Brockton and Carney dollars cover only part of 2024 | Top 10 lists rank hospitals by excess readmissions, never by dollars | Partial-year dollars would rank them unfairly | 2 hospitals |
 
 Check: Massachusetts payments ($381.9M) and penalized pairs (151) match pandas for all 6 conditions.
 

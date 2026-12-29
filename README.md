@@ -58,4 +58,4 @@ Every cleaning decision is recorded in [docs/cleaning_log.md](docs/cleaning_log.
 
 ## Status
 
-Exploratory analysis, the data model, the DAX measures and the Hospital View page are complete. Next: the overview and condition pages.
+The analysis and all dashboard pages are complete. Next: reviewer feedback, screenshots and the final README.
